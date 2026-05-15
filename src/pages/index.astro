@@ -1,0 +1,1372 @@
+---
+// Ascent Mission Assurance — Landing Page
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ascent Mission Assurance — AI Voice Infrastructure</title>
+<meta name="description" content="Transform your contact center entry point with real-time RAG AI voice infrastructure. 98.3% intent accuracy. Sub-500ms latency. Azure-native." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#F0F2F5;color:#0F172A;line-height:1.7}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* Layout */
+.container{max-width:1200px;margin:0 auto;padding:0 32px}
+.text-center{text-align:center}
+.section-pad{padding:96px 0}
+.section-pad-sm{padding:64px 0}
+
+/* Typography */
+.hero-headline{font-size:clamp(38px,5vw,64px);font-weight:800;color:#0F172A;line-height:1.08;letter-spacing:-1.5px}
+.section-headline{font-size:clamp(26px,3.5vw,40px);font-weight:700;color:#0F172A;line-height:1.15;letter-spacing:-0.5px}
+.card-headline{font-size:clamp(20px,2.5vw,28px);font-weight:700;color:#0F172A;line-height:1.25}
+.subtext{font-size:18px;color:#64748B;line-height:1.7;max-width:640px;margin:20px auto 0}
+.body-text{font-size:18px;color:#64748B;line-height:1.7}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;border:2px solid transparent;transition:all .18s;font-family:'Inter',sans-serif;white-space:nowrap;text-decoration:none}
+.btn-primary{background:#2563EB;color:#fff;border-color:#2563EB}
+.btn-primary:hover{background:#1D4ED8;border-color:#1D4ED8}
+.btn-outline{background:transparent;color:#0F172A;border-color:#0F172A}
+.btn-outline:hover{background:#F1F5F9}
+.btn-dark{background:#0F172A;color:#fff;border-color:#0F172A}
+.btn-dark:hover{background:#1E293B}
+.btn-sm{padding:9px 18px;font-size:14px}
+
+/* ── NAV ── */
+nav{background:#fff;border-bottom:1px solid #E2E8F0;position:sticky;top:0;z-index:200}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;max-width:1200px;margin:0 auto;gap:24px}
+.nav-logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.nav-logo-text .brand{font-size:17px;font-weight:900;color:#0F172A;letter-spacing:-0.3px}
+.nav-logo-text .sub{font-size:10px;font-weight:600;color:#64748B;letter-spacing:1px;text-transform:uppercase;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:#64748B;font-size:14px;font-weight:500;transition:color .15s}
+.nav-links a:hover{color:#0F172A}
+.nav-actions{display:flex;gap:10px;flex-shrink:0}
+
+/* ── HERO ── */
+.hero{background:#F0F2F5;padding:80px 0 96px}
+.hero-inner{display:grid;grid-template-columns:55% 45%;align-items:center;gap:48px;max-width:1200px;margin:0 auto;padding:0 32px}
+.hero-subheadline{font-size:18px;color:#64748B;line-height:1.7;max-width:500px;margin:24px 0 36px}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.trust-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500;color:#64748B}
+.trust-check{color:#2563EB;font-weight:800;font-size:16px}
+
+/* ── TRUSTED BAND ── */
+.trusted-band{background:#fff;padding:36px 0;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0}
+.trusted-items{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.trusted-item{display:flex;align-items:center;gap:10px;color:#64748B;font-size:15px;font-weight:500}
+
+/* ── PROBLEM / SOLUTION ── */
+.ps-section{background:#F0F2F5;padding:96px 0}
+.two-panel{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
+.panel{border-radius:20px;padding:40px;overflow:hidden}
+.panel-left{background:#fff;border:1px solid #E2E8F0}
+.panel-right{background:#EEF0FF}
+.panel-title{font-size:21px;font-weight:700;color:#0F172A;text-align:center;margin-bottom:28px}
+.panel-illus{border-radius:14px;overflow:hidden;margin-bottom:32px;background:#F8FAFC}
+.panel-right .panel-illus{background:#fff}
+.bullet-list{display:flex;flex-direction:column;gap:18px;list-style:none}
+.bullet-item .btitle{font-size:15px;font-weight:700;color:#0F172A;margin-bottom:3px}
+.bullet-item .bdesc{font-size:14px;color:#64748B;line-height:1.6}
+.check-list{display:flex;flex-direction:column;gap:18px;list-style:none}
+.check-item{display:flex;gap:12px;align-items:flex-start}
+.check-ico{color:#4F46E5;font-size:20px;font-weight:700;flex-shrink:0;line-height:1.3}
+.check-title{font-size:15px;font-weight:700;color:#0F172A;margin-bottom:3px}
+.check-desc{font-size:14px;color:#64748B;line-height:1.6}
+
+/* ── THREE PILLARS ── */
+.pillars-section{background:#fff;padding:96px 0}
+.pillar-block{display:grid;align-items:center;gap:72px;padding:64px 0;border-bottom:1px solid #F1F5F9}
+.pillar-block:last-child{border-bottom:none;padding-bottom:0}
+.pillar-normal{grid-template-columns:1fr 1fr}
+.pillar-reverse{grid-template-columns:1fr 1fr}
+.pillar-text h3{font-size:clamp(24px,3vw,32px);font-weight:700;color:#0F172A;margin-bottom:18px;letter-spacing:-0.3px}
+.pillar-text p{font-size:18px;color:#64748B;line-height:1.7;margin-bottom:28px}
+.metric-number{font-size:52px;font-weight:900;color:#2563EB;line-height:1;letter-spacing:-2px}
+.metric-label{font-size:13px;color:#64748B;margin-top:6px;font-weight:500}
+.pillar-illus{background:#F0F2F5;border-radius:20px;display:flex;align-items:center;justify-content:center;min-height:260px;overflow:hidden}
+.pillar-reverse .pillar-illus{order:-1}
+
+/* ── WHY CHOOSE ── */
+.why-section{background:#F0F2F5;padding:96px 0}
+.why-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.why-card{background:#fff;border-radius:20px;border:1px solid #E2E8F0;overflow:hidden}
+.why-card-illus{background:#F8FAFC;display:flex;align-items:center;justify-content:center;padding:36px 28px;min-height:200px}
+.why-card-body{padding:28px 28px 32px}
+.why-card-title{font-size:19px;font-weight:700;color:#0F172A;margin-bottom:12px;line-height:1.3}
+.why-card-desc{font-size:15px;color:#64748B;line-height:1.65}
+
+/* ── PROVEN OUTCOMES ── */
+.outcomes-section{background:#fff;padding:96px 0}
+.outcome-block{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:72px;padding:56px 0;border-bottom:1px solid #F1F5F9}
+.outcome-block:first-child{padding-top:0}
+.outcome-block:last-child{border-bottom:none;padding-bottom:0}
+.outcome-pill{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.pill-tag{background:#EEF0FF;color:#4F46E5;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.3px}
+.pill-link{font-size:14px;color:#64748B;font-weight:500}
+.outcome-headline{font-size:clamp(20px,2.5vw,28px);font-weight:700;color:#0F172A;margin-bottom:16px;line-height:1.3}
+.outcome-body{font-size:16px;color:#64748B;line-height:1.7}
+.outcome-visual{background:#fff;border-radius:16px;border:1px solid #E2E8F0;padding:28px;display:flex;align-items:center;justify-content:center;min-height:180px}
+
+/* ── DEMO ── */
+.demo-section{background:#F0F2F5;padding:96px 0}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:52px;align-items:center}
+.demo-video{background:#1E293B;border-radius:20px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.video-placeholder{display:flex;flex-direction:column;align-items:center;gap:16px;color:#fff}
+.video-play{width:64px;height:64px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.video-disclaimer{font-size:12px;color:#94A3B8;margin-top:16px;line-height:1.5;text-align:center;max-width:420px}
+.demo-card{background:#fff;border-radius:20px;border:1px solid #E2E8F0;padding:48px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.demo-mic-wrap{background:#EEF0FF;border-radius:20px;width:96px;height:96px;display:flex;align-items:center;justify-content:center}
+.demo-label{font-size:15px;font-weight:600;color:#64748B}
+.demo-number{font-size:40px;font-weight:800;color:#2563EB;letter-spacing:-1px;line-height:1}
+.demo-status{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#0F172A}
+.green-dot{width:10px;height:10px;background:#34D399;border-radius:50%;flex-shrink:0}
+
+/* ── FEATURE GRID ── */
+.feature-section{background:#fff;padding:96px 0}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px}
+.feature-card{background:#fff;border-radius:16px;border:1px solid #E2E8F0;padding:24px}
+.feature-icon{width:56px;height:56px;background:#EEF0FF;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feature-title{font-size:15px;font-weight:700;color:#0F172A;margin-bottom:8px}
+.feature-desc{font-size:13px;color:#64748B;line-height:1.6}
+.feature-desc strong{color:#0F172A}
+
+/* ── TIMELINE ── */
+.timeline-section{background:#F0F2F5;padding:96px 0}
+.timeline-wrap{margin-top:64px;position:relative}
+.timeline-track{display:flex;justify-content:space-between;position:relative;gap:24px}
+.timeline-connector{position:absolute;top:27px;left:calc(16.666%);right:calc(16.666%);height:4px;background:#2563EB;border-radius:2px;z-index:0}
+.timeline-node{display:flex;flex-direction:column;align-items:center;flex:1;position:relative;z-index:1}
+.t-circle{width:56px;height:56px;background:#2563EB;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800;margin-bottom:28px;box-shadow:0 0 0 6px #F0F2F5}
+.t-card{background:#fff;border-radius:16px;border:1px solid #E2E8F0;padding:24px;width:100%;max-width:300px}
+.t-label{font-size:16px;font-weight:700;color:#0F172A;margin-bottom:14px}
+.t-items{list-style:none;display:flex;flex-direction:column;gap:8px}
+.t-items li{font-size:13px;color:#64748B;line-height:1.5;padding-left:16px;position:relative}
+.t-items li::before{content:'·';position:absolute;left:0;color:#2563EB;font-weight:900;font-size:18px;line-height:1}
+
+/* ── CONTACT FORM ── */
+.form-section{background:#fff;padding:96px 0}
+.form-card{background:#fff;border-radius:20px;border:1px solid #E2E8F0;padding:52px 48px;max-width:620px;margin:48px auto 0;box-shadow:0 4px 32px rgba(0,0,0,.06)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:14px;font-weight:600;color:#0F172A;margin-bottom:7px}
+.form-input{width:100%;padding:12px 16px;border:1.5px solid #E2E8F0;border-radius:10px;font-size:16px;color:#0F172A;font-family:'Inter',sans-serif;background:#F8FAFC;outline:none;transition:border-color .2s,background .2s}
+.form-input:focus{border-color:#2563EB;background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+.form-textarea{resize:vertical;min-height:100px}
+.form-submit{width:100%;padding:16px;background:#2563EB;color:#fff;border:none;border-radius:999px;font-size:17px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:background .18s;margin-top:8px}
+.form-submit:hover{background:#1D4ED8}
+.form-success{display:none;text-align:center;font-size:18px;font-weight:600;color:#0F172A;padding:40px 20px}
+.form-success.visible{display:block}
+.success-check{font-size:36px;margin-bottom:12px}
+
+/* ── CTA BAND ── */
+.cta-band{background:#EFF6FF;padding:96px 0;text-align:center}
+.cta-buttons{display:flex;justify-content:center;gap:16px;margin-top:40px;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{background:#fff;border-top:1px solid #E2E8F0;padding:32px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-logo{display:flex;align-items:center;gap:10px}
+.footer-logo .brand{font-size:15px;font-weight:800;color:#0F172A}
+.footer-links{display:flex;gap:28px;list-style:none}
+.footer-links a{color:#94A3B8;font-size:14px;transition:color .15s}
+.footer-links a:hover{color:#64748B}
+.footer-copy{color:#94A3B8;font-size:14px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .feature-grid{grid-template-columns:repeat(3,1fr)}
+  .why-cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-illus{order:-1;max-width:480px;margin:0 auto}
+  .two-panel{grid-template-columns:1fr}
+  .pillar-normal,.pillar-reverse{grid-template-columns:1fr;gap:36px}
+  .pillar-reverse .pillar-illus{order:0}
+  .outcome-block{grid-template-columns:1fr}
+  .demo-grid{grid-template-columns:1fr}
+  .why-cards{grid-template-columns:1fr}
+  .timeline-track{flex-direction:column;gap:32px;align-items:center}
+  .timeline-connector{display:none}
+  .t-card{max-width:500px}
+}
+@media(max-width:768px){
+  .container,.nav-inner,.hero-inner{padding-left:20px;padding-right:20px}
+  .nav-links{display:none}
+  .form-row{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .form-card{padding:32px 24px}
+  .trusted-items{gap:28px}
+  .trusted-items span.trusted-item:nth-child(n+4){display:none}
+  .hero-buttons{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .feature-grid{grid-template-columns:1fr 1fr}
+  .cta-buttons,.hero-buttons{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <!-- Logo icon: telephone + waveform -->
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="44" height="44" rx="12" fill="#EEF0FF"/>
+        <path d="M14 14.5Q14 12 16.5 12L18.5 12Q20 12 20 13.5L20 17Q20 18.5 18.5 18.5L17.8 18.5Q19.5 22 22 24.5Q24.5 27 28 28.5L28 27.5Q28 26 29.5 26L33 26Q34.5 26 34.5 27.5L34.5 30Q34.5 32 32 32Q22 32 14 24Q12 22 12 19.5L12 17.5Q12 16 13 15.5Z" fill="#4F46E5" stroke="#4F46E5" stroke-width="0.3"/>
+        <path d="M26 16 Q29 13.5 32 16" stroke="#4F46E5" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M27.5 19 Q30 17 32.5 19" stroke="#4F46E5" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-logo-text">
+        <div class="brand">ASCENT</div>
+        <div class="sub">Mission Assurance</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#case-studies">Case Studies</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#support">Support</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#contact" class="btn btn-outline btn-sm">Inquiry</a>
+      <a href="#materials" class="btn btn-dark btn-sm">Download Materials</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <!-- Left text -->
+    <div>
+      <h1 class="hero-headline">Optimizing the Contact Center Entry Point with Real-Time RAG.</h1>
+      <p class="hero-subheadline">Transform your call center from the very beginning. Instead of forcing customers to push numbers on a keypad, we understand their requirements through natural conversation — automating the initial phone call with AI while seamlessly utilizing your existing PBX systems.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Request an Infrastructure Audit</a>
+        <a href="#materials" class="btn btn-outline">Download Materials</a>
+      </div>
+      <div class="trust-row">
+        <span class="trust-item"><span class="trust-check">✓</span> Azure Communication Services</span>
+        <span class="trust-item"><span class="trust-check">✓</span> SOC 2 Type II</span>
+        <span class="trust-item"><span class="trust-check">✓</span> HIPAA Ready</span>
+      </div>
+    </div>
+    <!-- Right illustration -->
+    <div class="hero-illus">
+      <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="max-height:420px;width:100%">
+        <defs>
+          <filter id="hero-shadow">
+            <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.08"/>
+          </filter>
+          <filter id="badge-shadow">
+            <feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.12"/>
+          </filter>
+        </defs>
+        <!-- Background glow circle -->
+        <circle cx="270" cy="210" r="170" fill="#EEF0FF" opacity="0.9"/>
+        <!-- Soft outer ring -->
+        <circle cx="270" cy="210" r="195" fill="#EEF0FF" opacity="0.35"/>
+
+        <!-- CHARACTER -->
+        <!-- Body / shirt -->
+        <path d="M236,202 Q212,212 208,232 L208,316 Q208,324 216,324 L324,324 Q332,324 332,316 L332,232 Q328,212 304,202 Q292,194 270,196 Q248,194 236,202Z" fill="#1E293B"/>
+        <!-- Collar V -->
+        <path d="M256,202 L270,222 L284,202 Z" fill="#2563EB"/>
+        <!-- Left arm -->
+        <rect x="186" y="216" width="28" height="72" rx="14" fill="#1E293B"/>
+        <!-- Right arm -->
+        <rect x="326" y="216" width="28" height="72" rx="14" fill="#1E293B"/>
+        <!-- Hands -->
+        <circle cx="200" cy="295" r="13" fill="#FDE68A"/>
+        <circle cx="340" cy="295" r="13" fill="#FDE68A"/>
+
+        <!-- Head -->
+        <circle cx="270" cy="148" r="46" fill="#FDE68A"/>
+        <!-- Hair / top -->
+        <path d="M230,138 Q232,108 270,104 Q308,108 310,138" fill="#1E293B" stroke="none"/>
+        <!-- Eyes -->
+        <circle cx="256" cy="142" r="5.5" fill="#1E293B"/>
+        <circle cx="284" cy="142" r="5.5" fill="#1E293B"/>
+        <!-- Eye shine -->
+        <circle cx="258" cy="140" r="2" fill="#fff"/>
+        <circle cx="286" cy="140" r="2" fill="#fff"/>
+        <!-- Smile -->
+        <path d="M258,162 Q270,174 282,162" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Cheeks -->
+        <circle cx="244" cy="160" r="9" fill="#F59E0B" opacity="0.22"/>
+        <circle cx="296" cy="160" r="9" fill="#F59E0B" opacity="0.22"/>
+
+        <!-- Headset arc -->
+        <path d="M226,132 Q270,96 314,132" stroke="#1E293B" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <!-- Left ear cup -->
+        <rect x="216" y="124" width="22" height="30" rx="10" fill="#4F46E5"/>
+        <!-- Right ear cup -->
+        <rect x="302" y="124" width="22" height="30" rx="10" fill="#4F46E5"/>
+        <!-- Mic arm -->
+        <path d="M225,140 L205,162" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+        <!-- Mic tip oval -->
+        <ellipse cx="200" cy="168" rx="10" ry="7" fill="#4F46E5"/>
+
+        <!-- Waveform (across lower section) -->
+        <path d="M 60 360 C 75 360 75 336 90 336 C 105 336 105 380 120 380 C 135 380 135 328 150 328 C 165 328 165 385 180 385 C 195 385 195 332 210 332 C 225 332 225 375 240 375 C 255 375 255 340 270 340 C 285 340 285 368 300 368 C 315 368 315 335 330 335 C 345 335 345 372 360 372 C 375 372 375 340 390 340 C 405 340 405 362 420 362 C 435 362 435 340 450 340" stroke="#4F46E5" stroke-width="3.5" fill="none" opacity="0.55" stroke-linecap="round"/>
+
+        <!-- Stat badge (floating top right) -->
+        <rect x="350" y="72" width="144" height="58" rx="14" fill="#fff" filter="url(#badge-shadow)"/>
+        <circle cx="374" cy="101" r="8" fill="#34D399"/>
+        <text x="390" y="96" font-family="Inter,sans-serif" font-size="15" font-weight="800" fill="#0F172A">98.3%</text>
+        <text x="390" y="114" font-family="Inter,sans-serif" font-size="11.5" fill="#64748B">intent accuracy</text>
+
+        <!-- Small floating speech bubble -->
+        <rect x="56" y="108" width="132" height="36" rx="14" fill="#fff" filter="url(#badge-shadow)"/>
+        <path d="M78,144 L70,156 L90,144Z" fill="#fff"/>
+        <text x="76" y="131" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#4F46E5">Natural Language ✓</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TRUSTED BY BAND ═══════════════════ -->
+<section class="trusted-band">
+  <div class="trusted-items">
+    <span class="trusted-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#EEF0FF"/><path d="M6 11h10M11 6v10" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/></svg>
+      Regional Health Networks
+    </span>
+    <span class="trusted-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#EEF0FF"/><circle cx="11" cy="9" r="3" fill="#4F46E5"/><path d="M5 18c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      National Franchise Groups
+    </span>
+    <span class="trusted-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#EEF0FF"/><path d="M4 16 L8 10 L12 13 L16 7" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Specialty Insurance Carriers
+    </span>
+    <span class="trusted-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#EEF0FF"/><rect x="4" y="8" width="14" height="9" rx="2" stroke="#4F46E5" stroke-width="2"/><path d="M8 8V6a3 3 0 016 0v2" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      Multi-Site Service Operators
+    </span>
+  </div>
+</section>
+
+<!-- ═══════════════════ PROBLEM / SOLUTION ═══════════════════ -->
+<section class="ps-section" id="solutions">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-headline">Optimizing the phone call entry point with AI</h2>
+      <p class="subtext">Instead of simply selecting a number, we understand customer requirements through conversation — automating the initial phone call with AI while utilizing your existing PBX systems.</p>
+    </div>
+    <div class="two-panel">
+      <!-- LEFT: Challenges -->
+      <div class="panel panel-left">
+        <h3 class="panel-title">Challenges of traditional call handling</h3>
+        <div class="panel-illus">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%">
+            <!-- Background zones -->
+            <rect width="400" height="180" fill="#F8FAFC"/>
+            <!-- Dotted line connecting zones -->
+            <line x1="115" y1="90" x2="185" y2="90" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6,4"/>
+            <line x1="215" y1="90" x2="285" y2="90" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6,4"/>
+
+            <!-- ZONE 1: Frustrated caller -->
+            <!-- Body -->
+            <rect x="46" y="84" width="32" height="52" rx="10" fill="#1E293B"/>
+            <!-- Head -->
+            <circle cx="62" cy="72" r="20" fill="#FDE68A"/>
+            <!-- Eyes (stressed) -->
+            <path d="M55,66 L60,69" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M69,66 L64,69" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+            <!-- Frown -->
+            <path d="M55,80 Q62,74 69,80" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Phone -->
+            <rect x="76" y="78" width="14" height="22" rx="4" fill="#64748B"/>
+            <rect x="78" y="80" width="10" height="14" rx="2" fill="#94A3B8"/>
+            <!-- Question marks -->
+            <text x="90" y="62" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#F59E0B">?</text>
+            <text x="100" y="52" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#F59E0B" opacity="0.7">?</text>
+            <!-- IVR labels -->
+            <rect x="54" y="42" width="20" height="16" rx="5" fill="#E2E8F0"/>
+            <text x="60" y="54" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#64748B">1</text>
+            <rect x="80" y="36" width="20" height="16" rx="5" fill="#E2E8F0"/>
+            <text x="86" y="48" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#64748B">2</text>
+
+            <!-- ZONE 2: Large X (failed outcome) -->
+            <circle cx="200" cy="90" r="30" fill="#FEE2E2"/>
+            <path d="M183,73 L217,107 M217,73 L183,107" stroke="#EF4444" stroke-width="5.5" stroke-linecap="round"/>
+
+            <!-- ZONE 3: Overwhelmed operator -->
+            <!-- Desk surface -->
+            <rect x="296" y="122" width="72" height="10" rx="4" fill="#CBD5E1"/>
+            <!-- Body slumped on desk -->
+            <rect x="306" y="84" width="32" height="44" rx="10" fill="#1E293B"/>
+            <!-- Head down (oval tilted) -->
+            <ellipse cx="322" cy="76" rx="19" ry="18" fill="#FDE68A"/>
+            <!-- Sad eyes closed -->
+            <path d="M314,72 Q317,74 320,72" stroke="#1E293B" stroke-width="1.8" fill="none"/>
+            <path d="M324,72 Q327,74 330,72" stroke="#1E293B" stroke-width="1.8" fill="none"/>
+            <!-- Down bar chart beside -->
+            <rect x="340" y="100" width="8" height="32" rx="2" fill="#E2E8F0"/>
+            <rect x="352" y="110" width="8" height="22" rx="2" fill="#E2E8F0"/>
+            <rect x="364" y="118" width="8" height="14" rx="2" fill="#E2E8F0"/>
+            <!-- Arrow down -->
+            <path d="M370,96 L370,106" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+            <path d="M366,103 L370,108 L374,103" stroke="#EF4444" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <ul class="bullet-list">
+          <li class="bullet-item">
+            <div class="btitle">IVR menus confuse and lose callers</div>
+            <div class="bdesc">Complex "Press 1, Press 2" trees cause drop-offs before the call is ever resolved.</div>
+          </li>
+          <li class="bullet-item">
+            <div class="btitle">Simple inquiries overwhelm your operators</div>
+            <div class="bdesc">Routine calls consume skilled operator time that should go to complex, high-value cases.</div>
+          </li>
+          <li class="bullet-item">
+            <div class="btitle">Inconsistent experiences damage your brand</div>
+            <div class="bdesc">Quality varies every single call due to human variability and peak hour stress.</div>
+          </li>
+          <li class="bullet-item">
+            <div class="btitle">Customer experience suffers during peak hours</div>
+            <div class="bdesc">Call congestion causes long waits, abandonment, and frustrated customers who never call back.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- RIGHT: Solution -->
+      <div class="panel panel-right">
+        <h3 class="panel-title">With Ascent Mission Assurance</h3>
+        <div class="panel-illus">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%">
+            <rect width="400" height="180" fill="#fff"/>
+
+            <!-- Green curved arrows caller→node→agent -->
+            <!-- Arrow 1: caller to center card -->
+            <path d="M118,92 C148,80 162,80 180,90" stroke="#34D399" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <polygon points="178,84 184,92 174,94" fill="#34D399"/>
+            <!-- Arrow 2: center card to agent -->
+            <path d="M224,90 C242,80 258,80 278,92" stroke="#34D399" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <polygon points="276,86 282,94 272,95" fill="#34D399"/>
+
+            <!-- ZONE 1: Happy caller -->
+            <rect x="36" y="84" width="30" height="48" rx="10" fill="#1E293B"/>
+            <circle cx="51" cy="72" r="19" fill="#FDE68A"/>
+            <!-- Eyes happy -->
+            <circle cx="44" cy="69" r="3.5" fill="#1E293B"/>
+            <circle cx="58" cy="69" r="3.5" fill="#1E293B"/>
+            <!-- Smile -->
+            <path d="M44,79 Q51,87 58,79" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <!-- Hair -->
+            <path d="M33,64 Q35,50 51,48 Q67,50 69,64" fill="#1E293B"/>
+            <!-- Phone -->
+            <rect x="64" y="80" width="12" height="20" rx="4" fill="#64748B"/>
+            <!-- Speech bubble: Natural Language -->
+            <rect x="20" y="30" width="106" height="26" rx="10" fill="#34D399"/>
+            <path d="M48,56 L44,66 L58,56Z" fill="#34D399"/>
+            <text x="30" y="48" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">Natural Language</text>
+
+            <!-- ZONE 2: Ascent card (center) -->
+            <rect x="162" y="66" width="76" height="52" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+            <!-- Phone icon in card -->
+            <circle cx="200" cy="81" r="12" fill="#EEF0FF"/>
+            <path d="M195,77 Q195,75 197,75 L198.5,75 Q200,75 200,76.2 L200,79 Q200,80.2 198.8,80.2 L198.4,80.2 Q199.5,82 201,83.5 Q202.5,85 204.5,85.8 L204.5,85.4 Q204.5,84.2 205.7,84.2 L208,84.2 Q209.2,84.2 209.2,85.4 L209.2,87 Q209.2,89 207,89 Q200,89 195,84 Q194,83 194,81.2 L194,79.5 Q194,78.5 194.8,78Z" fill="#4F46E5"/>
+            <text x="200" y="106" font-family="Inter,sans-serif" font-size="7.5" font-weight="700" fill="#4F46E5" text-anchor="middle">ASCENT AI</text>
+
+            <!-- ZONE 3: Happy agent -->
+            <rect x="294" y="84" width="30" height="50" rx="10" fill="#1E293B"/>
+            <circle cx="309" cy="72" r="19" fill="#FDE68A"/>
+            <!-- Eyes happy -->
+            <circle cx="302" cy="69" r="3.5" fill="#1E293B"/>
+            <circle cx="316" cy="69" r="3.5" fill="#1E293B"/>
+            <!-- Smile -->
+            <path d="M302,79 Q309,87 316,79" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <!-- Headset -->
+            <path d="M291,66 Q309,52 327,66" stroke="#1E293B" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <rect x="282" y="61" width="16" height="20" rx="7" fill="#4F46E5"/>
+            <rect x="361" y="61" width="16" height="20" rx="7" fill="#4F46E5" x="362"/>
+            <!-- Checklist card -->
+            <rect x="326" y="76" width="48" height="56" rx="8" fill="#fff" stroke="#E2E8F0" stroke-width="1.2"/>
+            <path d="M333,90 L338,96 L347,86" stroke="#34D399" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="350" y="89" width="18" height="3" rx="2" fill="#E2E8F0"/>
+            <rect x="333" y="102" width="35" height="3" rx="2" fill="#E2E8F0"/>
+            <rect x="333" y="110" width="28" height="3" rx="2" fill="#E2E8F0"/>
+            <rect x="333" y="118" width="32" height="3" rx="2" fill="#E2E8F0"/>
+          </svg>
+        </div>
+        <ul class="check-list">
+          <li class="check-item">
+            <span class="check-ico">✓</span>
+            <div>
+              <div class="check-title">Callers simply state their need — AI does the rest</div>
+              <div class="check-desc">Natural language understanding routes every caller to the right outcome from the first hello.</div>
+            </div>
+          </li>
+          <li class="check-item">
+            <span class="check-ico">✓</span>
+            <div>
+              <div class="check-title">Operators focus on what only humans can do</div>
+              <div class="check-desc">AI resolves routine inquiries instantly, handing off complex cases with full captured context.</div>
+            </div>
+          </li>
+          <li class="check-item">
+            <span class="check-ico">✓</span>
+            <div>
+              <div class="check-title">Consistent, brand-appropriate voice 24/7</div>
+              <div class="check-desc">Eliminates peak-hour degradation with the same calibrated experience for every interaction.</div>
+            </div>
+          </li>
+          <li class="check-item">
+            <span class="check-ico">✓</span>
+            <div>
+              <div class="check-title">Seamless escalation when it matters most</div>
+              <div class="check-desc">When a call needs a human, the transfer is instant — agent receives full conversation context immediately.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ THREE PILLARS ═══════════════════ -->
+<section class="pillars-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-headline">Chosen by large-scale contact centers.</h2>
+      <p class="subtext">Ascent Mission Assurance is built for environments requiring high reliability, such as finance and healthcare.</p>
+    </div>
+
+    <!-- PILLAR 1 -->
+    <div class="pillar-block pillar-normal">
+      <div class="pillar-text">
+        <h3>High Precision RAG.</h3>
+        <p>We don't use hallucinating Black Box LLMs. Our Azure-native architecture queries your enterprise data where it lives — ensuring high recognition accuracy and fully compliant answers.</p>
+        <div class="metric-block">
+          <div class="metric-number">98.3%</div>
+          <div class="metric-label">Intent recognition on first utterance</div>
+        </div>
+      </div>
+      <div class="pillar-illus">
+        <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;max-height:260px">
+          <!-- Waveform center -->
+          <path d="M 30 130 C 50 130 50 96 70 96 C 90 96 90 164 110 164 C 130 164 130 84 150 84 C 170 84 170 172 190 172 C 210 172 210 88 230 88 C 250 88 250 156 270 156 C 290 156 290 110 310 110 C 330 110 330 140 350 140" stroke="#4F46E5" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+          <!-- Speech bubble source (left) -->
+          <rect x="30" y="52" width="84" height="32" rx="12" fill="#EEF0FF" stroke="#4F46E5" stroke-width="1.5"/>
+          <path d="M52,84 L48,96 L66,84Z" fill="#EEF0FF" stroke="#4F46E5" stroke-width="1.5"/>
+          <text x="50" y="73" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#4F46E5">"Billing..."</text>
+
+          <!-- Intent tag: Billing → Routing -->
+          <rect x="178" y="38" width="88" height="28" rx="10" fill="#4F46E5"/>
+          <text x="192" y="57" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fff">Billing → Routing</text>
+          <line x1="190" y1="84" x2="222" y2="66" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <!-- Intent tag: Appointment → Scheduled -->
+          <rect x="178" y="110" width="124" height="28" rx="10" fill="#34D399"/>
+          <text x="190" y="129" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fff">Appt → Scheduled</text>
+          <line x1="220" y1="130" x2="240" y2="138" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <!-- Intent tag: Complaint → Escalated -->
+          <rect x="178" y="182" width="118" height="28" rx="10" fill="#2563EB"/>
+          <text x="192" y="200" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fff">Complaint → Escalated</text>
+          <line x1="196" y1="182" x2="205" y2="172" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <!-- Azure label -->
+          <rect x="26" y="208" width="76" height="22" rx="8" fill="#EEF0FF"/>
+          <text x="40" y="224" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#4F46E5">Azure RAG</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- PILLAR 2 -->
+    <div class="pillar-block pillar-reverse">
+      <div class="pillar-text">
+        <h3>Human-in-the-Loop Design.</h3>
+        <p>We don't replace your human agents — we protect them. AI handles routine data collection and seamlessly transfers complex cases to your operators with full context already captured.</p>
+        <div class="metric-block">
+          <div class="metric-number">4 wks</div>
+          <div class="metric-label">Average time from contract to first live call</div>
+        </div>
+      </div>
+      <div class="pillar-illus">
+        <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;max-height:260px">
+          <!-- AI Node (left side) -->
+          <circle cx="92" cy="130" r="52" fill="#EEF0FF"/>
+          <circle cx="92" cy="130" r="36" fill="#4F46E5"/>
+          <!-- Sparkle / AI symbol inside -->
+          <path d="M92,114 L95,124 L105,127 L95,130 L92,140 L89,130 L79,127 L89,124Z" fill="#fff"/>
+          <text x="80" y="154" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#4F46E5">AI NODE</text>
+
+          <!-- Arrow from AI to context card -->
+          <path d="M148,130 L192,130" stroke="#34D399" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <polygon points="190,124 198,130 190,136" fill="#34D399"/>
+
+          <!-- Context summary card (center, floating) -->
+          <rect x="200" y="98" width="100" height="64" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+          <rect x="212" y="110" width="76" height="7" rx="3" fill="#EEF0FF"/>
+          <rect x="212" y="122" width="60" height="5" rx="2" fill="#F1F5F9"/>
+          <rect x="212" y="132" width="68" height="5" rx="2" fill="#F1F5F9"/>
+          <rect x="212" y="142" width="50" height="5" rx="2" fill="#F1F5F9"/>
+          <text x="250" y="109" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#4F46E5" text-anchor="middle">CONTEXT</text>
+
+          <!-- Arrow from card to agent -->
+          <path d="M300,130 L314,130" stroke="#34D399" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <polygon points="312,124 320,130 312,136" fill="#34D399"/>
+
+          <!-- Human agent (right side) -->
+          <!-- Body -->
+          <rect x="310" y="154" width="36" height="52" rx="12" fill="#1E293B"/>
+          <!-- Head -->
+          <circle cx="328" cy="140" r="22" fill="#FDE68A"/>
+          <!-- Hair -->
+          <path d="M308,132 Q310,116 328,114 Q346,116 348,132" fill="#1E293B"/>
+          <!-- Eyes happy -->
+          <circle cx="321" cy="137" r="3.5" fill="#1E293B"/>
+          <circle cx="335" cy="137" r="3.5" fill="#1E293B"/>
+          <!-- Smile -->
+          <path d="M321,148 Q328,155 335,148" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <!-- Headset -->
+          <path d="M308,128 Q328,112 348,128" stroke="#1E293B" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <rect x="300" y="122" width="15" height="19" rx="7" fill="#4F46E5"/>
+          <rect x="341" y="122" width="15" height="19" rx="7" fill="#4F46E5"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- PILLAR 3 -->
+    <div class="pillar-block pillar-normal">
+      <div class="pillar-text">
+        <h3>Sub-500ms Performance.</h3>
+        <p>Conversation design based on real human latency. Our lightning-fast infrastructure guarantees natural turn-taking with zero awkward pauses — at any call volume.</p>
+        <div class="metric-block">
+          <div class="metric-number">&lt;500ms</div>
+          <div class="metric-label">P95 response latency over Azure infrastructure</div>
+        </div>
+      </div>
+      <div class="pillar-illus">
+        <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;max-height:260px">
+          <!-- Clock circle -->
+          <circle cx="130" cy="130" r="68" fill="#EEF0FF"/>
+          <circle cx="130" cy="130" r="56" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+          <!-- Clock hands -->
+          <line x1="130" y1="130" x2="130" y2="90" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="130" y1="130" x2="154" y2="148" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="130" cy="130" r="5" fill="#4F46E5"/>
+          <!-- Clock markers -->
+          <line x1="130" y1="78" x2="130" y2="86" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="130" y1="174" x2="130" y2="182" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="76" y1="130" x2="84" y2="130" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="176" y1="130" x2="184" y2="130" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- &lt;500ms label -->
+          <text x="130" y="158" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#2563EB" text-anchor="middle">&lt;500ms</text>
+
+          <!-- Lightning bolt -->
+          <path d="M252,68 L234,138 L258,132 L240,208 L290,118 L264,124Z" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"/>
+
+          <!-- Fast waveform completing -->
+          <path d="M 186 200 C 200 200 200 180 214 180 C 228 180 228 215 242 215 C 256 215 256 175 270 175 C 284 175 284 210 298 210 C 312 210 312 185 326 185 C 340 185 340 200 354 200" stroke="#4F46E5" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>
+
+          <!-- Speed indicator -->
+          <rect x="186" y="220" width="80" height="22" rx="8" fill="#EEF0FF"/>
+          <text x="226" y="236" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#4F46E5" text-anchor="middle">FAST ⚡</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ WHY CHOOSE ASCENT ═══════════════════ -->
+<section class="why-section" id="case-studies">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-headline">Why contact centers choose Ascent Mission Assurance.</h2>
+      <p class="subtext">Three things that separate us from every out-of-the-box AI voice platform.</p>
+    </div>
+    <div class="why-cards">
+      <!-- CARD 1 -->
+      <div class="why-card">
+        <div class="why-card-illus">
+          <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;max-height:180px">
+            <!-- Black box (left) -->
+            <rect x="14" y="54" width="68" height="68" rx="10" fill="#1E293B"/>
+            <text x="48" y="88" font-family="Inter,sans-serif" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">?</text>
+            <!-- Lock icon -->
+            <rect x="38" y="104" width="20" height="15" rx="3" fill="#64748B"/>
+            <path d="M41,104 V99 Q48,92 55,99 V104" stroke="#94A3B8" stroke-width="2.5" fill="none"/>
+
+            <!-- Arrow 1 -->
+            <path d="M86,88 L106,88" stroke="#94A3B8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <polygon points="103,83 110,88 103,93" fill="#94A3B8"/>
+
+            <!-- Open database (center) -->
+            <ellipse cx="140" cy="72" rx="28" ry="10" fill="#EEF0FF" stroke="#4F46E5" stroke-width="2"/>
+            <rect x="112" y="72" width="56" height="48" fill="#EEF0FF" stroke="#4F46E5" stroke-width="2"/>
+            <ellipse cx="140" cy="120" rx="28" ry="10" fill="#EEF0FF" stroke="#4F46E5" stroke-width="2"/>
+            <!-- Data rows inside db -->
+            <line x1="120" y1="88" x2="160" y2="88" stroke="#4F46E5" stroke-width="1.5" opacity="0.5"/>
+            <line x1="120" y1="100" x2="152" y2="100" stroke="#4F46E5" stroke-width="1.5" opacity="0.5"/>
+            <line x1="120" y1="112" x2="156" y2="112" stroke="#4F46E5" stroke-width="1.5" opacity="0.5"/>
+            <!-- Magnifying glass over db -->
+            <circle cx="162" cy="68" r="14" fill="none" stroke="#4F46E5" stroke-width="3"/>
+            <line x1="172" y1="78" x2="180" y2="86" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Arrow 2 -->
+            <path d="M172,104 L196,104" stroke="#94A3B8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <polygon points="193,99 200,104 193,109" fill="#94A3B8"/>
+
+            <!-- Clean output (right) -->
+            <rect x="204" y="62" width="60" height="72" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+            <path d="M215,80 L220,87 L232,75" stroke="#34D399" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="237" y="79" width="20" height="4" rx="2" fill="#E2E8F0"/>
+            <rect x="215" y="95" width="42" height="4" rx="2" fill="#E2E8F0"/>
+            <rect x="215" y="106" width="35" height="4" rx="2" fill="#E2E8F0"/>
+            <rect x="215" y="117" width="38" height="4" rx="2" fill="#E2E8F0"/>
+          </svg>
+        </div>
+        <div class="why-card-body">
+          <div class="why-card-title">We query your data. Not a black box.</div>
+          <p class="why-card-desc">Our Azure-native RAG architecture pulls answers directly from your enterprise systems to eliminate hallucinations and compliance surprises.</p>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="why-card">
+        <div class="why-card-illus">
+          <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;max-height:180px">
+            <!-- Monitor -->
+            <rect x="80" y="44" width="120" height="84" rx="10" fill="#1E293B"/>
+            <rect x="88" y="52" width="104" height="68" rx="6" fill="#EEF0FF"/>
+            <!-- Chart on screen -->
+            <rect x="96" y="86" width="14" height="28" rx="3" fill="#4F46E5" opacity="0.7"/>
+            <rect x="114" y="76" width="14" height="38" rx="3" fill="#4F46E5"/>
+            <rect x="132" y="68" width="14" height="46" rx="3" fill="#34D399"/>
+            <rect x="150" y="80" width="14" height="34" rx="3" fill="#4F46E5" opacity="0.7"/>
+            <line x1="96" y1="120" x2="170" y2="120" stroke="#CBD5E1" stroke-width="1.5"/>
+            <!-- Monitor stand -->
+            <rect x="128" y="128" width="24" height="10" rx="4" fill="#64748B"/>
+            <rect x="116" y="136" width="48" height="8" rx="4" fill="#94A3B8"/>
+
+            <!-- Character 1 (left, pointing) -->
+            <rect x="26" y="108" width="26" height="42" rx="9" fill="#1E293B"/>
+            <circle cx="39" cy="96" r="16" fill="#FBBF24"/>
+            <circle cx="34" cy="93" r="3" fill="#1E293B"/>
+            <circle cx="44" cy="93" r="3" fill="#1E293B"/>
+            <path d="M34,103 Q39,109 44,103" stroke="#1E293B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- Pointing arm -->
+            <path d="M52,114 L70,100" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Character 2 (right, nodding) -->
+            <rect x="228" y="108" width="26" height="42" rx="9" fill="#2563EB"/>
+            <circle cx="241" cy="96" r="16" fill="#FDE68A"/>
+            <circle cx="236" cy="93" r="3" fill="#1E293B"/>
+            <circle cx="246" cy="93" r="3" fill="#1E293B"/>
+            <path d="M236,103 Q241,109 246,103" stroke="#1E293B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- Arm back -->
+            <path d="M228,114 L210,100" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Code bubble (top) -->
+            <rect x="104" y="22" width="72" height="20" rx="8" fill="#EEF0FF" stroke="#4F46E5" stroke-width="1.2"/>
+            <text x="140" y="36" font-family="monospace" font-size="10" font-weight="700" fill="#4F46E5" text-anchor="middle">const ai = ✓</text>
+          </svg>
+        </div>
+        <div class="why-card-body">
+          <div class="why-card-title">Our engineers ship alongside your team.</div>
+          <p class="why-card-desc">A dedicated technical lead attends your sprint reviews and refines models in real time for the full contract term.</p>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="why-card">
+        <div class="why-card-illus">
+          <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;max-height:180px">
+            <!-- Timeline path -->
+            <line x1="24" y1="90" x2="256" y2="90" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+            <!-- Progress fill -->
+            <line x1="24" y1="90" x2="256" y2="90" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Node: Contract -->
+            <circle cx="24" cy="90" r="12" fill="#2563EB"/>
+            <circle cx="24" cy="90" r="5" fill="#fff"/>
+            <text x="24" y="116" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#0F172A" text-anchor="middle">Contract</text>
+
+            <!-- Node: Day 30 -->
+            <circle cx="92" cy="90" r="14" fill="#2563EB"/>
+            <text x="92" y="95" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">30</text>
+            <text x="92" y="116" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" fill="#64748B" text-anchor="middle">Foundation</text>
+            <!-- Milestone dot above -->
+            <circle cx="92" cy="62" r="6" fill="#EEF0FF" stroke="#4F46E5" stroke-width="1.5"/>
+            <line x1="92" y1="68" x2="92" y2="76" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+            <!-- Node: Day 60 -->
+            <circle cx="168" cy="90" r="14" fill="#2563EB"/>
+            <text x="168" y="95" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">60</text>
+            <text x="168" y="116" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" fill="#64748B" text-anchor="middle">Go-Live</text>
+            <circle cx="168" cy="62" r="6" fill="#EEF0FF" stroke="#4F46E5" stroke-width="1.5"/>
+            <line x1="168" y1="68" x2="168" y2="76" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+            <!-- Node: Day 90 -->
+            <circle cx="244" cy="90" r="14" fill="#2563EB"/>
+            <text x="244" y="95" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">90</text>
+            <text x="244" y="116" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" fill="#64748B" text-anchor="middle">Full Optim.</text>
+            <circle cx="244" cy="62" r="6" fill="#34D399" stroke="#34D399" stroke-width="1.5"/>
+            <line x1="244" y1="68" x2="244" y2="76" stroke="#34D399" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+            <!-- Flag -->
+            <line x1="255" y1="44" x2="255" y2="76" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="255,44 270,52 255,60" fill="#34D399"/>
+
+            <!-- Confident label -->
+            <rect x="188" y="128" width="76" height="22" rx="8" fill="#EEF0FF"/>
+            <text x="226" y="143" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#34D399" text-anchor="middle">✓ Confident</text>
+          </svg>
+        </div>
+        <div class="why-card-body">
+          <div class="why-card-title">From contract to confident in 90 days.</div>
+          <p class="why-card-desc">We deliver a foundation by Day 30, first live AI calls by Day 60, and full optimization by Day 90.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PROVEN OUTCOMES ═══════════════════ -->
+<section class="outcomes-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-headline">The effectiveness of Ascent — based on real deployments.</h2>
+      <p class="subtext">Demonstrated track record in large-scale, high-stakes contact centers.</p>
+    </div>
+
+    <!-- OUTCOME 1 -->
+    <div class="outcome-block" style="margin-top:52px">
+      <div>
+        <div class="outcome-pill">
+          <span class="pill-tag">Point 01</span>
+          <span class="pill-link">Resolving the complex IVR hierarchy</span>
+        </div>
+        <h3 class="outcome-headline">Completion rate increased by 40% compared to push-type IVR.</h3>
+        <p class="outcome-body">By shifting the initial call to our Voice API, we eliminate drop-offs caused by complex Press 1 menus. Customers simply state their needs, creating an effortless experience.</p>
+      </div>
+      <div class="outcome-visual">
+        <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;max-height:160px">
+          <!-- Grid lines -->
+          <line x1="40" y1="20" x2="40" y2="130" stroke="#F1F5F9" stroke-width="1.5"/>
+          <line x1="40" y1="130" x2="240" y2="130" stroke="#E2E8F0" stroke-width="2"/>
+          <line x1="40" y1="20" x2="240" y2="20" stroke="#F1F5F9" stroke-width="1"/>
+          <line x1="40" y1="75" x2="240" y2="75" stroke="#F1F5F9" stroke-width="1"/>
+          <!-- Before bar (tall = high drop-off rate) -->
+          <rect x="72" y="30" width="56" height="100" rx="6" fill="#E2E8F0"/>
+          <text x="100" y="24" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#64748B" text-anchor="middle">Before</text>
+          <!-- After bar (shorter = lower drop-off) -->
+          <rect x="152" y="70" width="56" height="60" rx="6" fill="#4F46E5"/>
+          <text x="180" y="64" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#4F46E5" text-anchor="middle">After</text>
+          <!-- Delta arrow -->
+          <path d="M126,80 L148,52" stroke="#34D399" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <polygon points="144,46 150,55 140,55" fill="#34D399"/>
+          <text x="138" y="44" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#34D399" text-anchor="middle">−40%</text>
+          <!-- Labels -->
+          <text x="100" y="148" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8" text-anchor="middle">IVR drop-off</text>
+          <text x="180" y="148" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8" text-anchor="middle">AI routing</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- OUTCOME 2 -->
+    <div class="outcome-block">
+      <div>
+        <div class="outcome-pill">
+          <span class="pill-tag">Point 02</span>
+          <span class="pill-link">Improving the call completion rate</span>
+        </div>
+        <h3 class="outcome-headline">AI completion rate of 80% on routine inbound operations.</h3>
+        <p class="outcome-body">Fully automate your routine inbound operations. Our system resolves repetitive tasks instantly — reducing abandoned calls and freeing operators for high-value interactions.</p>
+      </div>
+      <div class="outcome-visual">
+        <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;max-height:160px">
+          <defs>
+            <linearGradient id="donut-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F1F5F9"/>
+            </linearGradient>
+          </defs>
+          <!-- Donut chart -->
+          <!-- Background ring -->
+          <circle cx="140" cy="80" r="58" fill="none" stroke="#E2E8F0" stroke-width="22"/>
+          <!-- 80% filled ring (80% of 360 = 288deg, starting from top = -90deg) -->
+          <!-- stroke-dasharray: circumference = 2*PI*58 ≈ 364.4. 80% = 291.5 -->
+          <circle cx="140" cy="80" r="58" fill="none" stroke="#4F46E5" stroke-width="22"
+            stroke-dasharray="291.5 72.9" stroke-dashoffset="91.1" stroke-linecap="round"/>
+          <!-- Center text -->
+          <text x="140" y="72" font-family="Inter,sans-serif" font-size="28" font-weight="900" fill="#0F172A" text-anchor="middle">80%</text>
+          <text x="140" y="92" font-family="Inter,sans-serif" font-size="11" fill="#64748B" text-anchor="middle">AI resolved</text>
+          <!-- Legend -->
+          <rect x="62" y="148" width="12" height="8" rx="2" fill="#4F46E5"/>
+          <text x="78" y="157" font-family="Inter,sans-serif" font-size="10" fill="#64748B">AI Handled (80%)</text>
+          <rect x="166" y="148" width="12" height="8" rx="2" fill="#E2E8F0"/>
+          <text x="182" y="157" font-family="Inter,sans-serif" font-size="10" fill="#64748B">Escalated (20%)</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- OUTCOME 3 -->
+    <div class="outcome-block">
+      <div>
+        <div class="outcome-pill">
+          <span class="pill-tag">Point 03</span>
+          <span class="pill-link">Improving Customer Satisfaction (TNPS)</span>
+        </div>
+        <h3 class="outcome-headline">Peak season congestion eliminated. TNPS scores climb.</h3>
+        <p class="outcome-body">During peak seasons, call congestion and waiting times are eliminated through AI-powered callback scheduling. Automatic routing improves response rates and delivers a superior CX.</p>
+      </div>
+      <div class="outcome-visual">
+        <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;max-height:160px">
+          <!-- Grid -->
+          <line x1="40" y1="20" x2="40" y2="130" stroke="#F1F5F9" stroke-width="1.5"/>
+          <line x1="40" y1="130" x2="256" y2="130" stroke="#E2E8F0" stroke-width="2"/>
+          <line x1="40" y1="75" x2="256" y2="75" stroke="#F1F5F9" stroke-width="1"/>
+          <line x1="40" y1="40" x2="256" y2="40" stroke="#F1F5F9" stroke-width="1"/>
+          <!-- Before line (flat) -->
+          <path d="M48,110 L134,108" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+          <!-- After line (climbing) -->
+          <path d="M134,108 C166,100 196,72 248,38" stroke="#4F46E5" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <!-- Data points -->
+          <circle cx="48" cy="110" r="5" fill="#CBD5E1"/>
+          <circle cx="134" cy="108" r="5.5" fill="#4F46E5"/>
+          <circle cx="248" cy="38" r="5.5" fill="#4F46E5"/>
+          <!-- Labels -->
+          <text x="80" y="124" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8" text-anchor="middle">Before AI</text>
+          <text x="196" y="124" font-family="Inter,sans-serif" font-size="10" fill="#4F46E5" text-anchor="middle">With Ascent</text>
+          <!-- Trend arrow label -->
+          <rect x="192" y="28" width="58" height="20" rx="6" fill="#EEF0FF"/>
+          <text x="221" y="42" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#4F46E5" text-anchor="middle">TNPS ↑</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ LIVE DEMO ═══════════════════ -->
+<section class="demo-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-headline">Hear it before you commit.</h2>
+      <p class="subtext">Experience Ascent AI voice handling in real time. No sales rep, no demo request form, no waiting.</p>
+    </div>
+    <div class="demo-grid">
+      <!-- Video embed placeholder -->
+      <div>
+        <div class="demo-video">
+          <div class="video-placeholder">
+            <div class="video-play">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M10 8L22 14L10 20V8Z" fill="#fff"/>
+              </svg>
+            </div>
+            <span style="font-size:15px;font-weight:600;color:#94A3B8">Explainer Video</span>
+          </div>
+        </div>
+        <p class="video-disclaimer">Audio and text data will be managed with necessary security measures. Please refrain from sharing personal information.</p>
+      </div>
+      <!-- Phone card -->
+      <div class="demo-card">
+        <div class="demo-mic-wrap">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Microphone body -->
+            <rect x="19" y="6" width="14" height="24" rx="7" fill="#4F46E5"/>
+            <!-- Microphone stand arm -->
+            <path d="M12,28 Q12,42 26,42 Q40,42 40,28" stroke="#4F46E5" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Stand base -->
+            <line x1="26" y1="42" x2="26" y2="48" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+            <line x1="18" y1="48" x2="34" y2="48" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+            <!-- Sound waves -->
+            <path d="M8,22 Q4,28 8,34" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <path d="M44,22 Q48,28 44,34" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <path d="M4,18 Q-2,28 4,38" stroke="#4F46E5" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3"/>
+            <path d="M48,18 Q54,28 48,38" stroke="#4F46E5" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="demo-label">Ascent Live Demo Line</div>
+        <div class="demo-number">1-866-673-0770</div>
+        <div class="demo-status">
+          <span class="green-dot"></span>
+          Available 24 / 7
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FEATURE GRID ═══════════════════ -->
+<section class="feature-section" id="resources">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-headline">Built for every moment of the call.</h2>
+      <p class="subtext">AI voice infrastructure that optimizes every step of the inbound call process.</p>
+    </div>
+    <div class="feature-grid">
+      <!-- 1 Intent Recognition -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <path d="M4,12 Q4,6 10,6 L20,6 Q26,6 26,12 L26,16 Q26,22 20,22 L16,22 L11,27 L11,22 L10,22 Q4,22 4,16Z" fill="#4F46E5" opacity="0.15" stroke="#4F46E5" stroke-width="1.5"/>
+            <path d="M10,14 L14,18 L20,10" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="feature-title">Intent Recognition</div>
+        <div class="feature-desc"><strong>Understands</strong> what callers need in their own words.</div>
+      </div>
+      <!-- 2 Audio Learning -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect x="4" y="18" width="5" height="8" rx="2" fill="#4F46E5" opacity="0.4"/>
+            <rect x="12" y="12" width="5" height="14" rx="2" fill="#4F46E5" opacity="0.7"/>
+            <rect x="20" y="7" width="5" height="19" rx="2" fill="#4F46E5"/>
+            <path d="M23,4 Q28,6 26,11" stroke="#34D399" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M26,9 L24,13 L29,12Z" fill="#34D399"/>
+          </svg>
+        </div>
+        <div class="feature-title">Audio Learning</div>
+        <div class="feature-desc"><strong>Continuously improves</strong> recognition accuracy in live models.</div>
+      </div>
+      <!-- 3 Filler Removal -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <path d="M4,15 C8,8 12,22 16,15 C20,8 24,22 28,15" stroke="#4F46E5" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+            <path d="M12,19 L24,7" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+            <path d="M24,19 L12,7" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="feature-title">Filler Removal</div>
+        <div class="feature-desc"><strong>Strips out</strong> ums, ahs, and noise from customer speech.</div>
+      </div>
+      <!-- 4 Speech Adjustment -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <line x1="6" y1="8" x2="6" y2="22" stroke="#E2E8F0" stroke-width="2.5"/>
+            <line x1="14" y1="8" x2="14" y2="22" stroke="#E2E8F0" stroke-width="2.5"/>
+            <line x1="22" y1="8" x2="22" y2="22" stroke="#E2E8F0" stroke-width="2.5"/>
+            <rect x="3" y="10" width="6" height="4" rx="2" fill="#4F46E5"/>
+            <rect x="11" y="16" width="6" height="4" rx="2" fill="#4F46E5"/>
+            <rect x="19" y="12" width="6" height="4" rx="2" fill="#4F46E5"/>
+          </svg>
+        </div>
+        <div class="feature-title">Speech Adjustment</div>
+        <div class="feature-desc"><strong>Tunes</strong> speed, pitch, tone, and volume automatically.</div>
+      </div>
+      <!-- 5 FAQ Automation -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <path d="M3,10 Q3,5 8,5 L19,5 Q24,5 24,10 L24,13 Q24,18 19,18 L14,18 L10,23 L10,18 L8,18 Q3,18 3,13Z" fill="#4F46E5" opacity="0.15" stroke="#4F46E5" stroke-width="1.5"/>
+            <path d="M22,16 L26,20" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="23" y="19" width="7" height="9" rx="3" fill="#34D399" transform="rotate(-45 23 19)"/>
+            <text x="10" y="14" font-family="monospace" font-size="8" fill="#4F46E5" text-anchor="middle">FAQ</text>
+          </svg>
+        </div>
+        <div class="feature-title">FAQ Automation</div>
+        <div class="feature-desc"><strong>Resolves 80%</strong> of calls automatically from a pre-registered FAQ.</div>
+      </div>
+      <!-- 6 Human Transfer -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <circle cx="9" cy="15" r="6" fill="#4F46E5" opacity="0.2" stroke="#4F46E5" stroke-width="1.5"/>
+            <text x="9" y="19" font-family="Inter,sans-serif" font-size="8" font-weight="800" fill="#4F46E5" text-anchor="middle">AI</text>
+            <path d="M16,15 L20,15" stroke="#34D399" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <polygon points="19,12 23,15 19,18" fill="#34D399"/>
+            <path d="M23,11 Q26,8 28,11 L28,19 Q28,22 26,22 L24,22" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="25" cy="23" r="3" fill="#FDE68A" stroke="#4F46E5" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="feature-title">Human Transfer</div>
+        <div class="feature-desc"><strong>Escalates</strong> complex calls to operators with full context captured.</div>
+      </div>
+      <!-- 7 Line Scaling -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect x="3" y="12" width="6" height="10" rx="3" fill="#4F46E5" opacity="0.5"/>
+            <rect x="12" y="7" width="6" height="16" rx="3" fill="#4F46E5" opacity="0.75"/>
+            <rect x="21" y="10" width="6" height="13" rx="3" fill="#4F46E5"/>
+            <path d="M8,10 L12,8" stroke="#34D399" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M18,8 L21,10" stroke="#34D399" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="feature-title">Line Scaling</div>
+        <div class="feature-desc"><strong>Scales</strong> AI lines within contract scope based on real-time volume.</div>
+      </div>
+      <!-- 8 Business Hours Logic -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect x="3" y="7" width="18" height="18" rx="4" stroke="#4F46E5" stroke-width="1.8" fill="none"/>
+            <line x1="3" y1="12" x2="21" y2="12" stroke="#4F46E5" stroke-width="1.5"/>
+            <line x1="8" y1="5" x2="8" y2="9" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+            <line x1="16" y1="5" x2="16" y2="9" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="23" cy="22" r="5" fill="#EEF0FF" stroke="#4F46E5" stroke-width="1.5"/>
+            <line x1="23" y1="20" x2="23" y2="22" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="23" y1="22" x2="25" y2="23.5" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="feature-title">Business Hours Logic</div>
+        <div class="feature-desc"><strong>Automatically adjusts</strong> call scenarios to match your business hours.</div>
+      </div>
+      <!-- 9 Request Sorting -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <path d="M3,7 Q3,4 6,4 L14,4 Q17,4 17,7 L17,10 Q17,13 14,13 L10,13 L8,16 L8,13 L6,13 Q3,13 3,10Z" fill="#4F46E5" opacity="0.15" stroke="#4F46E5" stroke-width="1.3"/>
+            <rect x="19" y="4" width="8" height="8" rx="3" fill="#34D399" opacity="0.5"/>
+            <rect x="19" y="16" width="8" height="8" rx="3" fill="#2563EB" opacity="0.5"/>
+            <path d="M17,8 L19,8" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17,12 L19,20" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="feature-title">Request Sorting</div>
+        <div class="feature-desc"><strong>Pre-screens</strong> and categorizes inquiries before routing begins.</div>
+      </div>
+      <!-- 10 PBX / CTI Integration -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect x="2" y="8" width="10" height="14" rx="3" stroke="#4F46E5" stroke-width="1.8" fill="#EEF0FF"/>
+            <rect x="4" y="11" width="2" height="2" rx="0.5" fill="#4F46E5"/>
+            <rect x="7.5" y="11" width="2" height="2" rx="0.5" fill="#4F46E5"/>
+            <rect x="4" y="15" width="2" height="2" rx="0.5" fill="#4F46E5"/>
+            <rect x="7.5" y="15" width="2" height="2" rx="0.5" fill="#4F46E5"/>
+            <path d="M12,15 L18,15" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-dasharray="3,2"/>
+            <circle cx="22" cy="15" r="6" fill="#4F46E5" opacity="0.9"/>
+            <text x="22" y="19" font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="#fff" text-anchor="middle">AI</text>
+          </svg>
+        </div>
+        <div class="feature-title">PBX / CTI Integration</div>
+        <div class="feature-desc"><strong>Connects</strong> to your existing PBX and CTI — no infrastructure replacement.</div>
+      </div>
+      <!-- 11 SMS Integration -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect x="7" y="3" width="16" height="24" rx="4" stroke="#4F46E5" stroke-width="1.8" fill="#EEF0FF"/>
+            <line x1="10" y1="22" x2="20" y2="22" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+            <rect x="18" y="2" width="12" height="9" rx="3" fill="#34D399"/>
+            <text x="24" y="10" font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="#fff" text-anchor="middle">SMS</text>
+            <path d="M24,11 L22,14 L26,11Z" fill="#34D399"/>
+          </svg>
+        </div>
+        <div class="feature-title">SMS Integration</div>
+        <div class="feature-desc"><strong>Sends</strong> follow-up SMS or messages automatically after the call.</div>
+      </div>
+      <!-- 12 Management Dashboard -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect x="2" y="5" width="26" height="18" rx="4" stroke="#4F46E5" stroke-width="1.8" fill="#EEF0FF"/>
+            <rect x="4" y="7" width="22" height="14" rx="2" fill="#fff"/>
+            <rect x="6" y="15" width="4" height="5" rx="1" fill="#4F46E5" opacity="0.5"/>
+            <rect x="12" y="11" width="4" height="9" rx="1" fill="#4F46E5"/>
+            <rect x="18" y="13" width="4" height="7" rx="1" fill="#34D399" opacity="0.8"/>
+            <rect x="11" y="25" width="8" height="3" rx="1" fill="#94A3B8"/>
+          </svg>
+        </div>
+        <div class="feature-title">Management Dashboard</div>
+        <div class="feature-desc"><strong>View</strong>, download, and summarize all conversation logs in one place.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 90-DAY TIMELINE ═══════════════════ -->
+<section class="timeline-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-headline">From contract to confident in 90 days.</h2>
+      <p class="subtext">A structured engagement model means every milestone has a clear owner, a measurable outcome, and a defined next step.</p>
+    </div>
+    <div class="timeline-wrap">
+      <div class="timeline-track">
+        <div class="timeline-connector"></div>
+        <!-- Node 1 -->
+        <div class="timeline-node">
+          <div class="t-circle">30</div>
+          <div class="t-card">
+            <div class="t-label">Day 30: Foundation &amp; Discovery</div>
+            <ul class="t-items">
+              <li>Baseline call volume and taxonomy audit</li>
+              <li>Stakeholder alignment on routing logic and escalation rules</li>
+              <li>Azure environment provisioning and telephony configuration</li>
+              <li>Initial intent model training on historical call data</li>
+              <li>Compliance and data residency review completed</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Node 2 -->
+        <div class="timeline-node">
+          <div class="t-circle">60</div>
+          <div class="t-card">
+            <div class="t-label">Day 60: Integration &amp; Go-Live</div>
+            <ul class="t-items">
+              <li>CRM and scheduling platform integrations deployed</li>
+              <li>Parallel run: AI alongside existing call handling</li>
+              <li>Agent training on human-in-the-loop escalation paths</li>
+              <li>First live AI-handled calls with supervised monitoring</li>
+              <li>Dashboard access granted to operations leadership</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Node 3 -->
+        <div class="timeline-node">
+          <div class="t-circle">90</div>
+          <div class="t-card">
+            <div class="t-label">Day 90: Optimization &amp; Expansion</div>
+            <ul class="t-items">
+              <li>Full performance review against baseline metrics</li>
+              <li>Intent model refinement from 60 days of live call data</li>
+              <li>Identification of additional routing opportunities</li>
+              <li>Expansion roadmap presented to executive stakeholders</li>
+              <li>Transition to ongoing success cadence</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CONTACT FORM ═══════════════════ -->
+<section class="form-section" id="contact">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-headline">Ready to transform your call operations?</h2>
+      <p class="subtext">Tell us about your contact center. We'll respond within one business day with a tailored briefing.</p>
+    </div>
+    <div class="form-card">
+      <div id="form-success" class="form-success">
+        <div class="success-check">✓</div>
+        We'll be in touch within one business day.
+      </div>
+      <form id="contact-form" action="https://formspree.io/f/xkoynvql" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="jane@company.com" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input class="form-input" type="text" id="company" name="company" placeholder="Acme Corp" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input class="form-input" type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="volume">Monthly Call Volume</label>
+            <select class="form-input" id="volume" name="volume" required>
+              <option value="" disabled selected>— Select volume —</option>
+              <option value="under-10k">Under 10,000</option>
+              <option value="10k-50k">10,000 – 50,000</option>
+              <option value="50k-250k">50,000 – 250,000</option>
+              <option value="250k-plus">250,000+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="industry">Industry</label>
+            <select class="form-input" id="industry" name="industry" required>
+              <option value="" disabled selected>— Select industry —</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="insurance">Insurance</option>
+              <option value="franchise-retail">Franchise / Retail</option>
+              <option value="financial">Financial Services</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">What are you trying to solve?</label>
+          <textarea class="form-input form-textarea" id="message" name="message" rows="4" placeholder="Tell us about your contact center challenges..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Request a Briefing</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FINAL CTA BAND ═══════════════════ -->
+<section class="cta-band">
+  <div class="container">
+    <h2 class="section-headline">Stop making your customers wait.</h2>
+    <p class="subtext" style="margin-top:16px">Transform your telephone entry point with transparent, human-quality AI.</p>
+    <div class="cta-buttons">
+      <a href="#contact" class="btn btn-primary">Contact Us</a>
+      <a href="#materials" class="btn btn-outline">Download Materials</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <svg width="32" height="32" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="44" height="44" rx="12" fill="#EEF0FF"/>
+          <path d="M14 14.5Q14 12 16.5 12L18.5 12Q20 12 20 13.5L20 17Q20 18.5 18.5 18.5L17.8 18.5Q19.5 22 22 24.5Q24.5 27 28 28.5L28 27.5Q28 26 29.5 26L33 26Q34.5 26 34.5 27.5L34.5 30Q34.5 32 32 32Q22 32 14 24Q12 22 12 19.5L12 17.5Q12 16 13 15.5Z" fill="#4F46E5"/>
+        </svg>
+        <span class="brand">ASCENT MISSION ASSURANCE</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#contact">Support</a></li>
+      </ul>
+      <span class="footer-copy">© 2025 Ascent Mission Assurance. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const success = document.getElementById('form-success');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          if (success) success.classList.add('visible');
+        }
+      } catch (_) {}
+    });
+  }
+</script>
+</body>
+</html>
